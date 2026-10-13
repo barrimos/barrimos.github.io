@@ -47,7 +47,7 @@ body {
   cursor: pointer;
 }
 .infoWrapper .checkboxToggleInfo:checked ~ .infoBox {
-  opacity: 1;
+  display: block;
 }
 .infoWrapper .checkboxToggleInfo::after {
   content: "i";
@@ -82,8 +82,8 @@ body {
   padding: 5px;
   border-radius: 5px;
   background-color: white;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  display: none;
+  transition: display 0.2s ease;
   filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.1));
 }
 .infoWrapper .infoBox::after {

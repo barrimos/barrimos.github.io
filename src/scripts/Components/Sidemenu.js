@@ -72,6 +72,14 @@ const Sidemenu = async (rootSrc = './') => {
                 <span class="nav-text" data-text="blog">BLOG</span>
             </a>
         </li>
+        <li class="list-item data-list-url">
+            <a href="../../shop.html" class="nav-link" title="Shop" id="shop">
+                <div class="nav-icon" data-icon="shop">
+                    <img src="${rootSrc}src/img/icon/social-27.svg" alt="Shop">
+                </div>
+                <span class="nav-text" data-text="shop">SHOP</span>
+            </a>
+        </li>
         <li class="list-item has-treeview data-list-url">
             <a href="javascript:void(0)" class="nav-link btnDropmenu" title="CV">
                 <div class="nav-icon">

@@ -6,6 +6,655 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Freelance, Graphic, Web application, Algorithm, Frontend, Backend, Full-Stack, Developer, MERN stack, MongoDB, Express, React, NodeJS, UXUI">
     <title>zixma - All the sum</title>
+    <style>
+        /* CSS ส่วนการจัดแต่งหน้าตา (เรียบง่าย สไตล์ Minimal) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f9f9f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto 10px;
+            border-radius: 10px;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 80px;
+            background-color: white;
+            z-index: 99;
+        }
+
+        .cart-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Grid แสดงสินค้า */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .item-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            max-height: 354px;
+            overflow: scroll;
+        }
+
+        .item-card::-webkit-scrollbar {
+            display: none;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .item-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #eee;
+        }
+
+        .item-card h3 {
+            margin: 15px 0 5px 0;
+            font-size: 1.1rem;
+        }
+
+        .item-card .item-card-price {
+            color: #666;
+            font-weight: bold;
+            font-size: 1.6rem;
+        }
+
+        .item-card .file-type {
+            display: flex;
+            justify-content: space-between;
+            align-items: top;
+            margin-top: 10px;
+        }
+
+        .file-type div {
+            width: 70%;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .item-card .item-card-type, .pop-item-type  {
+            margin: 2px 5px;
+            padding: 5px 10px;
+            min-width: 50px;
+            background-color: white;
+            box-shadow: 1px 1px 5px -1px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+            font-size: .8rem;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        #pop-type {
+            flex-wrap: wrap;
+            display: flex;
+            margin: 10px 0;
+        }
+        .pop-item-type {
+            margin-right: 5px;
+            margin-left: 0;
+        }
+
+        /* Popup / Modal */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 30px;
+            padding-top: 50px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 0;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* รายละเอียดใน Popup */
+        .popup-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background: #eee;
+        }
+
+        .btn-block {
+            background: #007bff;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .btn-block:hover {
+            background: #0056b3;
+        }
+
+        /* ฟอร์มและรายละเอียด Checkout */
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .checkout-item .remove-item-btn {
+            opacity: .2;
+            background-color: rgb(240, 240, 240);
+            width: 25px;
+            height: 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .checkout-item:hover .remove-item-btn {
+            opacity: 1;
+        }
+
+        .checkout-item:hover .remove-item-btn:hover {
+            transition: ease .5s;
+            background-color: #555;
+            color: white;
+        }
+
+        .total-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: right;
+            margin: 15px 0;
+        }
+
+        .qr-section {
+            text-align: center;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            background: #ccc;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+
+        #checkout-btn {
+            cursor: pointer;
+            width: 100%;
+            padding: 10px;
+            height: 50px;
+            border-radius: 5px;
+            background-color: #1c7de7;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: none;
+            margin-top: 10px;
+            box-shadow: 3px 4px 6px -2px rgba(0, 0, 0, 0.2);
+            transition: ease .2s;
+        }
+
+        #checkout-btn img {
+            width: 30px;
+            height: 30px;
+        }
+
+        #checkout-btn:hover {
+            background-color: #007bff;
+        }
+
+        /* receipt popup */
+        /* ส่วนหัว */
+        #receipt-popup {
+            /* display: block; */
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+        }
+        #receipt-popup .popup-content {
+            padding-top: 30px;
+        }
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .receipt-header h2 {
+            margin: 0 0 4px 0;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+        .store-name {
+            font-weight: bold;
+            margin: 0 0 8px 0;
+        }
+        .receipt-date, .receipt-id {
+            margin: 2px 0;
+            font-size: 13px;
+            color: #666666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* เส้นคั่น */
+        .receipt-divider {
+            border: none;
+            border-top: 2px dashed #cccccc;
+            margin: 16px 0;
+        }
+        .receipt-divider-sub {
+            border: none;
+            border-top: 1px dashed #dddddd;
+            margin: 8px 0;
+        }
+
+        /* รายการสินค้า */
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .item-info {
+            display: flex;
+            gap: 8px;
+        }
+        .item-qty {
+            color: #888888;
+        }
+
+        /* ส่วนสรุปเงิน */
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        .total-row {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* ส่วนท้ายและปุ่มปิด */
+        .receipt-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .receipt-footer p {
+            font-size: 14px;
+            font-style: italic;
+            color: #666666;
+            margin-bottom: 16px;
+        }
+        .btn-close-receipt {
+            background: #333333;
+            color: #ffffff;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-close-receipt:hover {
+            background: #555555;
+        }
+
+        .btn-save-receipt {
+            background: #4CAF50; /* สีเขียว */
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            margin-top: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: .9rem;
+            font-weight: 600;
+        }
+
+
+
+        /* ======================================= */
+        /*  ส่วนที่เพิ่มและแก้ไข: CSS สำหรับ Toast แจ้งเตือน   */
+        /* ======================================= */
+        .modal-toast, .already-add-toast, .nothing-in-cart-toast {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #155724; /* สีเขียวแจ้งเตือน */
+            color: #d4edda;
+            padding: 12px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1010;
+            text-align: center;
+            width: 85%;
+            box-sizing: border-box;
+            font-size: 14px;
+            border: 1px solid #c3e6cb;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .modal-toast {
+            background-color: #155724; /* สีเขียวแจ้งเตือน */
+        }
+        .already-add-toast {
+            font-weight: 600;
+            background-color: #b90202; /* สีเขียวแจ้งเตือน */
+        }
+        .nothing-in-cart-toast {
+            background-color: #113c7e; /* สีเขียวแจ้งเตือน */
+        }
+
+        #countdownText {
+            font-weight: bold;
+            color: #fff;
+            background-color: #28a745;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 0 2px;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+
+        /* Side Category */
+        /* Minimal Modern White Blue Theme */
+        /* เพิ่มเติมโครงสร้างและปุ่มควบคุม Carousel */
+        .top-hero {
+            display: flex;
+            gap: 24px;
+            align-items: stretch;
+            max-width: 1200px;
+            margin: 0 auto;
+            /* padding: 24px; */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+        }
+
+        #sideCategory {
+            width: 280px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            max-height: 400px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            overflow: scroll;
+        }
+
+        #sideCategory::-webkit-scrollbar {
+            display: none;
+        }
+
+        #sideCategory h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 16px 0;
+            z-index: 3;
+            position: sticky;
+            top: 0;
+        }
+
+        #sideCategory h3::after {
+            content: "";
+            width: 280px;
+            height: 140px;
+            display: block;
+            position: absolute; /* เปลี่ยนจาก absolute เป็น sticky */
+            top: 0;       /* ดึงขึ้นไปชดเชยกับ padding: 20px ของ #sideCategory พอดีเป๊ะ */
+            left: 0;
+            margin-bottom: -60px; /* ดึงพื้นที่ด้านล่างกลับมาไม่ให้ดันเนื้อหาอื่นตกบรรทัด */
+            pointer-events: none;
+            z-index: -1;
+            margin: -20px;
+            background-image: linear-gradient(to bottom, white 40%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        #searchCategory {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #1e293b;
+            background: #f8fafc;
+            outline: none;
+            margin-bottom: 16px;
+            box-sizing: border-box;
+            position: sticky;
+            top: 40px;
+            z-index: 3;
+        }
+        #searchCategory::placeholder {
+            opacity: .6;
+        }
+
+        #sideCategory .categoryLists {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #sideCategory .category-item {
+            display: none;
+        }
+
+        #sideCategory .category-item + label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: #ffffff;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #sideCategory .category-item + label:hover {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        #sideCategory .category-item:checked + label {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+        }
+
+        /* Carousel Container Wrapper */
+        .carousel-container {
+            flex-grow: 1;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+            background: #ffffff;
+        }
+
+        .carousel-banner {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            width: 100%;
+            height: 100%;
+            scrollbar-width: none;
+        }
+
+        .carousel-banner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-banner .carousel-item {
+            flex: 0 0 100%;
+            width: 100%;
+            min-height: 320px;
+            max-height: 400px;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e2e8f0;
+        }
+
+        .carousel-banner .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ปุ่มควบคุม Next / Prev */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            color: #1e293b;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+
+        .carousel-btn:hover {
+            background: #ffffff;
+            color: #2563eb;
+        }
+
+        .prev-btn { left: 16px; }
+        .next-btn { right: 16px; }
+
+        /* จุด Dots ด้านล่าง */
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .carousel-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dots span.active {
+            background: #ffffff;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .top-hero { flex-direction: column; }
+            #sideCategory { width: 100%; }
+            .carousel-container { min-height: 240px; }
+        }
+    </style>
     <link rel="shortcut icon" href="./src/img/icon/zmlogo-page-03.png" type="image/x-icon">
     <link rel="stylesheet" href="./src/style/main.css">
     <link rel="stylesheet" href="./src/dist/style.css">
@@ -13,18 +662,563 @@
     <link rel="stylesheet" href="./src/dist/hamburger.css">
     <link rel="stylesheet" href="./src/dist/totop.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
     <script type="module">
         import layout from './src/scripts/Components/layout.js'
-        const children = ''
+        const children = `
+            <!-- ส่วนหัวเว็บไซต์ -->
+            <div class="top-header">
+                <h1>Digital Space</h1>
+                <button class="cart-btn" onclick="openCheckout()">ตะกร้าสินค้า (<span id="cart-count">0</span>)</button>
+            </div class="top-header">
+
+            <!-- Side Category -->
+            <div class="top-hero">
+                <div id="sideCategory">
+                    <h3>Category</h3>
+                    <input type="text" id="searchCategory" value="" placeholder="vector christmas graphic"/>
+                    <ul class="categoryLists">
+                        <input type="checkbox" class="category-item" category-id="1" category-type="vector" name="checkbox-vector" id="checkbox-vector"/>
+                        <label for="checkbox-vector">vector</label>
+                        <input type="checkbox" class="category-item" category-id="2" category-type="psd" name="checkbox-psd" id="checkbox-psd"/>
+                        <label for="checkbox-psd">psd</label>
+                        <input type="checkbox" class="category-item" category-id="3" category-type="photo" name="checkbox-photo" id="checkbox-photo"/>
+                        <label for="checkbox-photo">photo</label>
+                        <input type="checkbox" class="category-item" category-id="4" category-type="3d" name="checkbox-3d" id="checkbox-3d"/>
+                        <label for="checkbox-3d">3d</label>
+                        <input type="checkbox" class="category-item" category-id="5" category-type="coding" name="checkbox-coding" id="checkbox-coding"/>
+                        <label for="checkbox-coding">coding</label>
+                    </ul>
+                </div>
+                
+                <div class="carousel-container">
+                    <div class="carousel-banner" id="carouselBanner">
+                        <div class="carousel-item"><img src="https://via.placeholder.com/800x400/2563eb/ffffff?text=Slide+1" alt="Slide 1"/></div>
+                        <div class="carousel-item"><img src="https://via.placeholder.com/800x400/4f46e5/ffffff?text=Slide+2" alt="Slide 2"/></div>
+                        <div class="carousel-item"><img src="https://via.placeholder.com/800x400/7c3aed/ffffff?text=Slide+3" alt="Slide 3"/></div>
+                        <div class="carousel-item"><img src="https://via.placeholder.com/800x400/9333ea/ffffff?text=Slide+4" alt="Slide 4"/></div>
+                    </div>
+                    <!-- ปุ่มกดเลื่อน -->
+                    <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
+                    <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
+                    
+                    <!-- จุด Dots ด้านล่าง -->
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+            </div>
+
+            <!-- Grid รายการสินค้า (Item Cards) -->
+            <main class="products-grid" id="products-container"></main>
+
+            <div id="nothingInCartToast" class="nothing-in-cart-toast" style="display: none; max-width: 300px;">
+                ไม่มีสินค้าในตะกร้า
+            </div>
+
+            <div id="receipt-popup" class="popup">
+                <div class="popup-content">
+                    <!-- ส่วนหัวใบเสร็จ -->
+                    <div class="receipt-header">
+                        <h2>RECEIPT</h2>
+                        <p class="store-name">Zixma Digital Space</p>
+                        <div class="receipt-date" style="display: flex;">Date: <p id="receipt-date"></p></div>
+                        <div class="receipt-id" style="display: flex;">Order ID: #<p id="receipt-id"></p></div>
+                    </div>
+
+                    <hr class="receipt-divider">
+
+                    <!-- รายการสินค้า -->
+                    <div class="receipt-items" id="receipt-items">
+                        <!-- รายการสินค้า เช็คเอ้าท์ -->
+                    </div>
+
+                    <hr class="receipt-divider">
+
+                    <!-- สรุปยอดเงิน -->
+                    <div class="receipt-summary">
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <span id="totalPriceOrder"></span>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนท้ายใบเสร็จ -->
+                    <div class="receipt-footer">
+                        <h4>ส่งหลักฐานการโอนเงิน และ ใบเสร็จนี้<br>ไปที่ Line ID: @@@@@@@@<br>พร้อมแจ้งอีเมล์ที่ต้องการรับไฟล์</h4>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <button onclick="saveReceiptAsJpeg()" class="btn-save-receipt">Save and Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 1. Product Detail Popup -->
+            <div id="product-popup" class="popup">
+                <div class="popup-content">
+                    <button class="close-btn" onclick="closePopup('product-popup')">&times;</button>
+                    <img id="pop-img" class="popup-img" src="" alt="Product Image">
+                    <h2 id="pop-title"></h2>
+                    <p id="pop-type"></p>
+                    <p id="pop-price" style="color: #666; font-size: 1.3rem; margin: 10px 0; font-weight: bold;"></p>
+                    <div id="pop-detail" style="color: #555; line-height: 1.6;"></div>
+
+                    <div id="modalToast" class="modal-toast" style="display: none;">
+                        🎉 เพิ่มสินค้าลงตะกร้าเรียบร้อยแล้ว! หน้าต่างจะปิดใน <span id="countdownText">3</span> วินาที
+                    </div>
+
+                    
+                    <div id="alreadyAddToast" class="already-add-toast" style="display: none;">
+                        คุณเพิ่มสินค้านี้แล้ว
+                    </div>
+
+                    <button class="btn-block" id="add-to-cart-btn">ใส่ตะกร้าสินค้า (Add to Cart)</button>
+                </div>
+            </div>
+
+            <!-- 2. Checkout Popup -->
+            <div id="checkout-popup" class="popup">
+                <div class="popup-content">
+                    <button class="close-btn" onclick="closePopup('checkout-popup')">&times;</button>
+                    <h2>ชำระเงิน (Checkout)</h2>
+                    <div id="checkout-items-list" style="margin-top: 20px;"></div>
+                    <div class="total-price">ราคารวมทั้งหมด: <span id="checkout-total">0</span> บาท</div>
+
+                    <!-- ส่วนชำระเงิน QR Code -->
+                    <div class="qr-section">
+                        <p>สแกน QR Code เพื่อโอนเงิน</p>
+                        <!-- แทนที่ลิงก์รูปภาพด้านล่างด้วยไฟล์ภาพ QR Code จริงของคุณ -->
+                        <img src="" alt="QR Code" style="width: 150px; height: 150px; margin-top: 10px;">
+                        <p style="font-size: 0.8rem; color: #777; margin-top: 5px;">ธนาคารกสิกรไทย: 000-0-00000-0</p>
+                    </div>
+
+                    <!-- ฟอร์มสำหรับสินค้า Digital -->
+                    <form id="checkout-form" onsubmit="handleCheckout(event)">
+                        <div class="form-group">
+                            <button type="button" name="checkout-btn" class="checkout-btn" id="checkout-btn" onclick="handleCheckout(event)" disabled>Checkout</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        `
+
+        // === 3. ส่วนการเรียกทำงานผ่าน Promise หลังจากโหลด Component เสร็จสิ้น ===
         layout(children)
             .then(html => {
                 document.body.innerHTML += html
+                const topHeader = document.querySelector('.top-header')
+                const cartBtn = document.querySelector('.nav-menu > .cart-btn')
+                if (topHeader && cartBtn) {
+                    topHeader.appendChild(cartBtn)
+                }
             })
             .then(res => {
                 sidemenu()
             })
+            .then(() => {
+                // เรียกเรนเดอร์สินค้าขึ้นหน้าจอหลังจาก HTML ถูกแปะลง DOM แล้ว
+                renderProducts()
+
+                modalToast = document.getElementById('modalToast')
+                alreadyAddToast = document.getElementById('alreadyAddToast')
+                nothingInCartToast= document.getElementById('nothingInCartToast')
+                addToCartBtn = document.getElementById('add-to-cart-btn')
+                checkoutBtn = document.querySelector('#checkout-btn')
+                receiptPopup = document.querySelector('#receipt-popup')
+                totalPriceOrder = document.querySelector('#totalPriceOrder')
+                
+                banner = document.getElementById("carouselBanner")
+                slides = banner.querySelectorAll(".carousel-item")
+                prevBtn = document.getElementById("prevBtn")
+                nextBtn = document.getElementById("nextBtn")
+                dotsContainer = document.getElementById("carouselDots")
+
+                // Carousel 
+                let currentIndex = 0
+                // สร้างจุด Dots ตามจำนวนภาพ
+                slides.forEach((_, index) => {
+                    const dot = document.createElement("span")
+                    if (index === 0) dot.classList.add("active")
+                    dot.addEventListener("click", () => {
+                        currentIndex = index
+                        scrollToIndex(currentIndex)
+                    })
+                    dotsContainer.appendChild(dot)
+                })
+
+                const dots = dotsContainer.querySelectorAll("span")
+
+                // ฟังก์ชันเลื่อนภาพด้วย scrollTo
+                function scrollToIndex(index) {
+                    banner.scrollTo({
+                        left: banner.clientWidth * index,
+                        behavior: "smooth"
+                    })
+                    updateDots(index)
+                }
+
+                // ฟังก์ชันอัปเดตสถานะ Active ของ Dot
+                function updateDots(index) {
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle("active", i === index)
+                    })
+                }
+
+                // อัปเดต Dot อัตโนมัติเมื่อมีการปัดเลื่อนด้วยมือ (Swipe / Scroll)
+                let scrollTimeout
+                banner.addEventListener("scroll", () => {
+                    clearTimeout(scrollTimeout)
+                    scrollTimeout = setTimeout(() => {
+                        const index = Math.round(banner.scrollLeft / banner.clientWidth)
+                        if (index !== currentIndex) {
+                            currentIndex = index
+                            updateDots(currentIndex)
+                        }
+                    }, 50)
+                })
+
+                // ปุ่ม Next
+                nextBtn.addEventListener("click", () => {
+                    currentIndex = (currentIndex + 1) % slides.length
+                    scrollToIndex(currentIndex)
+                })
+
+                // ปุ่ม Prev
+                prevBtn.addEventListener("click", () => {
+                    currentIndex = (currentIndex - 1 + slides.length) % slides.length
+                    scrollToIndex(currentIndex)
+                })
+            })
+            .catch(err => console.error("เกิดข้อผิดพลาดในการโหลด Layout:", err))
+    </script>
+    <script defer>
+        let modalToast
+        let alreadyAddToast
+        let nothingInCartToast
+        let addToCartBtn
+        let checkoutBtn
+        let receiptPopup
+        let totalPriceOrder
+
+        let banner
+        let slides
+        let prevBtn
+        let nextBtn
+        let dotsContainer
+
+        const products = [
+            {
+                id: 1,
+                name: "E-Book: คู่มือการใช้ชีวิตในอนาคต",
+                price: 290,
+                detail: "หนังสืออิเล็กทรอนิกส์เจาะลึกเทคโนโลยีความปลอดภัยและการปรับตัวในยุค AI ล่วงหน้า ความยาว 200 หน้าอ่านง่าย",
+                type: ['ai', 'obj', 'jpeg'],
+                img: "https://images.unsplash.com/photo-1791016028655-52b827bf3c5d?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            },
+            {
+                id: 2,
+                name: "Preset โทนสี White-Blue Future",
+                price: 150,
+                detail: "ไฟล์สำหรับ Lightroom เปลี่ยนภาพถ่ายธรรมดาให้กลายเป็นธีมเทคโนโลยีแห่งอนาคตสีขาวฟ้าล้ำสมัย จำนวน 10 แบบ",
+                type: ['jpeg', 'blend', 'obj'],
+                img: "https://images.unsplash.com/photo-1791678062042-c8512d0cffd1?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            },
+            {
+                id: 3,
+                name: "คอร์สออนไลน์: วาดภาพด้วย AI",
+                price: 990,
+                detail: "คอร์สวิดีโอสอนการป้อนพรอมต์และควบคุมรายละเอียดรูปภาพตั้งแต่พื้นฐานจนถึงระดับมืออาชีพ ความยาว 5 ชั่วโมง",
+                type: ['html', 'css', 'js'],
+                img: "https://plus.unsplash.com/premium_photo-1774271492644-b8276ad49a7c?q=80&w=715&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            }
+        ]
+        
+        let cart = []
+        let activeProduct = null
+        let toastNoti = null
+        let totalPrice = 0
+
+        // สร้างตัวแปร State Flag สำหรับควบคุมการทำงาน
+        let isAppended = false
+        window.addEventListener('scroll', () => {
+            // 1. ถ้าถูก Append ไปแล้ว ให้เช็คอย่างเดียวว่า scrollY กลับมาเป็น 0 หรือยัง
+            if (isAppended) {
+                if (window.scrollY === 0) {
+                    isAppended = false // เปิดใช้งาน Event Listener หลักใหม่อีกครั้ง
+                    // โค้ดสำหรับย้ายปุ่มกลับตำแหน่งเดิม (ตอนเลื่อนกลับขึ้นไปด้านบนสุด)
+                    const topHeader = document.querySelector('.top-header')
+                    const cartBtn = document.querySelector('.nav-menu > .cart-btn')
+                    if (topHeader && cartBtn) {
+                        topHeader.style.display = 'flex'
+                        topHeader.appendChild(cartBtn)
+                    }
+                }
+                return // หยุดการทำงานส่วนที่เหลือทันทีระหว่างที่ยังไม่ได้กลับไปที่ 0
+            }
+
+            // 2. โค้ดหลักทำงานปกติเมื่อยังไม่ถูก Append และ scrollY มากกว่า 200
+            if (window.scrollY > 200) {
+                const topHeaderCartBtn = document.querySelector('.top-header > .cart-btn')
+                const topHeaderHead = document.querySelector('.top-header > h1')
+                const topHeader = document.querySelector('.top-header')
+                if (topHeaderCartBtn) {
+                    topHeader.style.display = 'none'
+                    document.querySelector('.nav-menu').append(topHeaderCartBtn)
+                    isAppended = true // ล็อกทันทีหลัง Append สำเร็จ เพื่อหยุดการทำงานซ้ำซ้อน
+                }
+            }
+        })
+
+        window.toast = function(text, toast) {
+            let timeLeft = 3
+            text.innerText = timeLeft
+
+            toastNoti = setInterval(() => {
+                timeLeft -= 1
+                text.innerText = timeLeft
+
+                if (timeLeft <= 0) {
+                    clearInterval(toastNoti)
+                    
+                    // 3. ปิดหน้าต่าง Modal ลบการแจ้งเตือน และเปิดให้กดปุ่มได้อีกครั้ง
+                    toast.style.display = 'none'
+                    addToCartBtn.disabled = false
+
+                    closePopup('product-popup')
+                }
+            }, 1000)
+        }
+
+        window.renderProducts = function() {
+            const container = document.getElementById('products-container')
+            container.innerHTML = products.map(product => `
+                <div class="item-card" onclick="openProductPopup(${product.id})">
+                    <img src="${product.img}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p class="item-card-price">${product.price} บาท</p>
+                    <div class="file-type">
+                        <p>File Type: </p>
+                        <div id="${product.id}" style="display: flex;">
+                            ${product.type.map(item => {
+                                return `<p class="item-card-type">.${item}</p>`
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('')
+        }
+
+        window.openProductPopup = function(id) {
+            document.body.style.overflow = 'hidden'
+            const product = products.find(p => p.id === id)
+            activeProduct = product
+            document.getElementById('pop-img').src = product.img
+            document.getElementById('pop-title').innerText = product.name
+            document.getElementById('pop-type').innerHTML = product.type.map(item => {
+                return `<p class="pop-item-type">${item}</p>`
+            }).join('')
+            document.getElementById('pop-price').innerText = product.price + " บาท"
+            document.getElementById('pop-detail').innerText = product.detail
+            document.getElementById('product-popup').style.display = 'flex'
+
+            document.getElementById('add-to-cart-btn').onclick = function () {
+                addToCart(product)
+            }
+        }
+
+        window.closePopup = function(popupId) {
+            document.body.style.overflow = ''
+            document.getElementById(popupId).style.display = 'none'
+            clearInterval(toastNoti)
+            addToCartBtn.disabled = false
+            modalToast.style.display = 'none'
+            alreadyAddToast.style.display = 'none'
+            nothingInCartToast.style.display = 'none'
+            toastNoti = null
+        }
+
+        window.addToCart = function(product) {
+            let elem
+            if (!cart.some(item => item.id === product.id)) {
+                cart.push(product)
+                updateCartCount()
+
+                // ป้องกันการกดปุ่มซ้ำขณะกำลังนับถอยหลัง
+                addToCartBtn.disabled = true
+
+                // 1. แสดง Toast ภายในหน้าต่าง Modal
+                modalToast.style.display = 'block'
+                elem = modalToast
+            } else {
+                alreadyAddToast.style.display = 'block'
+                elem = alreadyAddToast
+            }
+            toast(countdownText, elem)
+        }
+
+        window.updateCartCount = function() {
+            document.getElementById('cart-count').innerText = cart.length
+        }
+
+        window.openReceipt = function(orderId, productlists) {
+            const now = new Date();
+
+            const formattedDate = new Intl.DateTimeFormat('en-GB', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false // ใช้รูปแบบ 24 ชั่วโมง
+            }).format(now).replace(',', ''); // ลบเครื่องหมายจุลภาคคั่นกลางออก
+
+            receiptPopup.style.display = 'flex'
+            totalPriceOrder.innerText = `${totalPrice} บาท`
+            document.querySelector('#receipt-date').innerText = formattedDate
+            document.querySelector('#receipt-id').innerText = orderId
+            document.querySelector('#receipt-items').innerHTML = productlists.map(item => {
+                return `<div class="receipt-item">
+                    <div class="item-info">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-qty">x1</span>
+                    </div>
+                    <span class="item-price">${item.price}</span>
+                </div>`
+            })
+
+        }
+
+        window.openCheckout = function() {
+            console.log(true)
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true
+                nothingInCartToast.style.display = 'block'
+                toast('ไม่มีสินค้าในตะกร้า กรุณาเลือกสินค้าก่อนครับ', nothingInCartToast)
+                document.getElementById('checkout-total').innerText = 0
+                return
+            }
+            checkoutBtn.disabled = false
+            const listContainer = document.getElementById('checkout-items-list')
+            let total = 0
+            listContainer.innerHTML = cart.map(item => {
+                total += item.price
+                return `
+                    <div class="checkout-item" item-id="${item.id}">
+                        <span>${item.name}</span>
+                        <strong>${item.price} บาท</strong>
+                        <button type="button" name="remove-item-btn" class="remove-item-btn" onclick="removeItem(${item.id})">&times;</button>
+                    </div>
+                `
+            }).join('')
+            document.getElementById('checkout-total').innerText = total
+            totalPrice = total
+            document.getElementById('checkout-popup').style.display = 'flex'
+        }
+
+        window.removeItem = function(id) {
+            // 1. ลบสินค้าออกจากอาร์เรย์ cart โดยใช้ filter กรองเอา id ที่ไม่ต้องการออกไป
+            cart = cart.filter(item => item.id !== id)
+            
+            // 2. แสดงผลตรวจสอบค่า cart ใหม่หลังจากลบแล้ว
+            document.querySelector(`.checkout-item[item-id="${id}"`).remove()
+            
+            // 3. สั่งอัปเดตตัวเลขแสดงผลตะกร้าสินค้าใหม่
+            updateCartCount()
+            
+            // 4. สั่งให้วาดรายการสินค้าบนหน้า Checkout ใหม่ทันทีเพื่อให้หน้าจออัปเดตตามจริง
+            openCheckout()
+
+            if (cart.length <= 0) {
+                setTimeout(() => {
+                    closePopup('checkout-popup')
+                }, 3000)
+            }
+        }
+
+        window.handleCheckout = function(event) {
+            event.preventDefault()
+            if (cart.length === 0) {
+                checkoutBtn.disabled = true
+                return
+            }
+            const productlists = [...cart]
+            checkoutBtn.disabled = false
+
+            checkoutBtn.innerHTML = `<img src="./src/img/icon/loader-bounce-230.gif"/>`
+
+            // req api send data order id, order item,
+
+            setTimeout(() => {
+                checkoutBtn.innerHTML = 'Checkout Complete'
+                checkoutBtn.style.backgroundColor = '#28c966'
+            }, 2500);
+
+            setTimeout(() => {
+                document.querySelector('#checkout-items-list').innerHTML = ''
+                cart = []
+                updateCartCount()
+                openCheckout()
+
+                closePopup('checkout-popup')
+
+                const orderId = generateAlphanumericCode()
+                openReceipt(orderId, productlists)
+            }, 3000)
+        }
+
+
+        function saveReceiptAsJpeg() {
+            // 1. เลือก Element ของใบเสร็จที่ต้องการเซฟภาพ
+            const receiptElement = document.querySelector('#receipt-popup .popup-content')
+            
+            // ซ่อนปุ่มต่างๆ ก่อนกดเซฟเพื่อไม่ให้ติดเข้าไปในรูปภาพใบเสร็จ
+            const footerButtons = receiptElement.querySelector('.receipt-footer div > button')
+            if (footerButtons) footerButtons.style.visibility = 'hidden'
+
+            receiptElement.querySelector('.receipt-footer div').innerHTML =  '<p style="margin-top: 15px;">Thank you for your purchase!</p>'
+
+            // 2. เรียกใช้ html2canvas เปลี่ยน HTML เป็น Canvas
+            html2canvas(receiptElement, {
+                scale: 2, // เพิ่มความละเอียดของรูปภาพ (ชัดขึ้น 2 เท่า ไม่แตกเบลอ)
+                backgroundColor: '#ffffff', // บังคับให้พื้นหลังเป็นสีขาว
+                useCORS: true // เปิดใช้งานภาพจาก URL ภายนอก (ถ้ามี)
+            }).then(canvas => {
+                // 3. แปลง Canvas เป็น Data URL ในรูปแบบ JPEG
+                const imageData = canvas.toDataURL('image/jpeg', 0.9) // คุณภาพรูปภาพ 90%
+
+                // 4. สร้างลิงก์เสมือน (Virtual Link) เพื่อสั่งดาวน์โหลด
+                const downloadLink = document.createElement('a')
+                downloadLink.href = imageData
+                downloadLink.download = `receipt-${Date.now()}.jpg` // ตั้งชื่อไฟล์ตามเวลาปัจจุบัน
+
+                // 5. สั่งคลิกลิงก์เพื่อเริ่มดาวน์โหลด และลบลิงก์ทิ้งหลังจากนั้น
+                document.body.appendChild(downloadLink)
+                downloadLink.click()
+                document.body.removeChild(downloadLink)
+
+                receiptElement.querySelector('.receipt-footer div').innerHTML = ''
+
+                // แสดงปุ่มคืนกลับมาหลังจากแคปภาพเสร็จสิ้น
+                if (footerButtons) footerButtons.style.visibility = 'visible'
+            }).catch(error => {
+                console.error("เกิดข้อผิดพลาดในการเซฟรูปภาพ:", error)
+                if (footerButtons) footerButtons.style.visibility = 'visible'
+            })
+
+            totalPrice = 0
+            closePopup('receipt-popup')
+        }
+
+
+        function generateAlphanumericCode(length = 6) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+            let code = ''
+            for (let i = 0; i < length; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length))
+            }
+            return code
+        }
     </script>
     <script src="./src/scripts/sidemenu.js" defer></script>
     <script src="./src/scripts/totop.js" defer></script>
