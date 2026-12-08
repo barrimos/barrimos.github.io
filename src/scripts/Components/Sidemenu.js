@@ -98,7 +98,7 @@ const Sidemenu = async (rootSrc = './') => {
             </a>
             <ul class="underlist">
                 <li class="list-item list-treeview">
-                    <a href="${rootSrc}src/download/Prapas_CV_2026_EN.pdf" title="Download CV" class="nav-link dlbtn-wraper" download>
+                    <a href="https://drive.google.com/file/d/10O2Hs4M-TnkJhY0IOt-GJsjvApg2HmgG/view?usp=drive_link" title="Download CV" class="nav-link dlbtn-wraper" download>
                         <div class="nav-icon">
                             <img src="${rootSrc}src/img/icon/zmlogo-page-03.png" alt="CV EN">
                         </div>
@@ -106,7 +106,7 @@ const Sidemenu = async (rootSrc = './') => {
                     </a>
                 </li>
                 <li class="list-item list-treeview">
-                    <a href="${rootSrc}src/download/Prapas_CV_2026_TH.pdf" title="Download CV" class="nav-link dlbtn-wraper" download>
+                    <a href="https://drive.google.com/file/d/1XhkBNQ5otZ6NYgD0DAjDPBXC8Lixqiu_/view?usp=drive_link" title="Download CV" class="nav-link dlbtn-wraper" download>
                         <div class="nav-icon">
                             <img src="${rootSrc}src/img/icon/zmlogo-page-03.png" alt="CV TH">
                         </div>
@@ -114,7 +114,7 @@ const Sidemenu = async (rootSrc = './') => {
                     </a>
                 </li>
                 <li class="list-item list-treeview">
-                    <a href="${rootSrc}src/download/Prapas_Resume_2026_EN.pdf" title="Download Resume" class="nav-link dlbtn-wraper" download>
+                    <a href="https://drive.google.com/file/d/1s0jJGR5HLgXv0iEIcDt1yCHlXGTcSUg9/view?usp=drive_link" title="Download Resume" class="nav-link dlbtn-wraper" download>
                         <div class="nav-icon">
                             <img src="${rootSrc}src/img/icon/zmlogo-page-03.png" alt="Resume EN">
                         </div>
@@ -122,7 +122,7 @@ const Sidemenu = async (rootSrc = './') => {
                     </a>
                 </li>
                 <li class="list-item list-treeview">
-                    <a href="${rootSrc}src/download/Prapas_Resume_2026_TH.pdf" title="Download Resume" class="nav-link dlbtn-wraper" download>
+                    <a href="https://drive.google.com/file/d/1jlAnSg7YKnrQQpAJKxR7KLWpyY2PfAFj/view?usp=drive_link" title="Download Resume" class="nav-link dlbtn-wraper" download>
                         <div class="nav-icon">
                             <img src="${rootSrc}src/img/icon/zmlogo-page-03.png" alt="Resume TH">
                         </div>
@@ -130,7 +130,7 @@ const Sidemenu = async (rootSrc = './') => {
                     </a>
                 </li>
                 <li class="list-item list-treeview">
-                    <a href="${rootSrc}src/download/portfolio_graphic_design.pdf" title="Download Portfolio" class="nav-link dlbtn-wraper" download>
+                    <a href="https://drive.google.com/file/d/1-L4bea9AJxhgc_X9VUPU9Lt9Ed29S78Z/view?usp=drive_link" title="Download Portfolio" class="nav-link dlbtn-wraper" download>
                         <div class="nav-icon">
                             <img src="${rootSrc}src/img/icon/zmlogo-page-03.png" alt="Portfolio Graphic">
                         </div>

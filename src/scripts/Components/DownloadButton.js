@@ -6,9 +6,9 @@ const DownloadButton = () => {
                 <input type="checkbox" class="dropdown-toggle" id="dropdownMenuButton">
                 <div class="btnDownload">Download<i class="triangleDownIconBtnDownload fa fa-angle-down"></i></div>
                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                    <a href="./src/download/Prapas_Resume_2026_EN.pdf" class="dropdown-item download resume" download>Resume</a>
-                    <a href="./src/download/Prapas_CV_2026_EN.pdf" class="dropdown-item download cv" download>CV</a>
-                    <a href="./src/download/portfolio_graphic_design.pdf" class="dropdown-item download cv" download>Portfolio</a>
+                    <a href="https://drive.google.com/file/d/1s0jJGR5HLgXv0iEIcDt1yCHlXGTcSUg9/view?usp=drive_link" class="dropdown-item download resume" download>Resume</a>
+                    <a href="https://drive.google.com/file/d/10O2Hs4M-TnkJhY0IOt-GJsjvApg2HmgG/view?usp=sharing" class="dropdown-item download cv" download>CV</a>
+                    <a href="https://drive.google.com/drive/folders/1TjzPDrn5HED_HcpkYiL0pAjS6oDqaoYm?usp=sharing" class="dropdown-item download cv" download>Portfolio</a>
                 </div>
             </div>
         </div>
