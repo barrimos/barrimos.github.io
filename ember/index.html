@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Fantasy RPG — โครงหน้า (Phase 1–2: โลก/เวลา/เมือง/กระเป๋า/แคมป์ + สกิลพื้นฐาน)
+     สเปกอ้างอิง: fantasy_rpg_game_design.xlsx (ดูคอมเมนต์ใน game.js) · ไฟล์: index.html · style.css · game.js -->
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fantasy RPG</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="title" class="screen"><h1>Fantasy RPG</h1><div id="slots"></div><button id="btn-import">นำเข้าเซฟ (ข้อความ)</button></section>
+  <section id="create" class="screen hidden">
+    <h2>สร้างตัวละคร</h2>
+    <label>ชื่อ <input id="c-name" value="Aren" maxlength="12"></label>
+    <label>เผ่า <select id="c-race"></select></label>
+    <label>Role <select id="c-role"></select></label>
+    <p id="c-note"></p><button id="c-ok">เริ่มผจญภัย</button><button id="c-back">กลับ</button>
+  </section>
+  <section id="game" class="screen wide hidden">
+    <header id="hud"></header>
+    <main>
+      <div id="view"><pre id="map"></pre><div id="town" class="hidden"></div></div>
+      <aside>
+        <div id="diary" class="panel"></div>   <!-- ไดอารี่ของบท (lore) ผูกกับเควสหลัก ไม่ผูกเลเวล -->
+        <div id="npcnear" class="panel"></div>  <!-- ผู้คนในระยะ 5 ช่อง -->
+        <div id="advs" class="panel"></div>     <!-- นักผจญภัย NPC ในพื้นที่ + ข่าวลือ -->
+        <div id="quests" class="panel"></div>   <!-- กระดานเควส MAIN/SIDE -->
+        <div id="pad"><button data-d="up">▲</button><div><button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button></div></div>
+        <div class="row"><button id="b-bag">กระเป๋า</button><button id="b-status">สถานะ</button><button id="b-skill">สกิล</button><button id="b-camp">ตั้งแคมป์</button><button id="b-master" class="hidden">ปรมาจารย์</button><button id="b-save">เซฟ</button><button id="b-export">ส่งออก</button><button id="b-menu">เมนู</button></div>
+        <div id="info"></div><div id="log"></div>
+      </aside>
+    </main>
+  </section>
+  <div id="battle" class="hidden"><div id="foe"></div><div id="me"></div><div id="blog"></div><div id="bmenu" class="row"></div></div>
+  <div id="win" class="hidden"><div id="winbox"></div></div>  <!-- หน้าต่างลอย: กระเป๋า/สถานะ/ของดรอป/เมือง -->
+  <script src="game.js"></script>
+</body>
+</html>

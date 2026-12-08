@@ -1,0 +1,69 @@
+/* Fantasy RPG — หน้าตา (ตอบสนองทุกขนาดจอ: มือถือ 1 คอลัมน์ / เดสก์ท็อป 2 คอลัมน์ — UIGuide P37) */
+:root { --bg:#14161c; --panel:#1e222c; --line:#343a48; --text:#e6e8ee; --dim:#9aa3b5; --hp:#d9534f; --mp:#4a8ee0; --exp:#e0b84a; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, "Tahoma", sans-serif; }
+.hidden { display:none !important; }
+.screen { max-width:960px; margin:0 auto; padding:16px; }
+h1, h2 { text-align:center; }
+button, select, input { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px; margin:3px; cursor:pointer; }
+button:hover { border-color:var(--dim); }
+button:disabled { opacity:.4; cursor:default; }
+label { display:block; margin:8px 0; }
+.slot { display:flex; justify-content:space-between; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; }
+
+/* HUD: HP/MP/EXP + เวลาโลก */
+#hud { display:flex; flex-wrap:wrap; gap:8px 16px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+.bar { width:130px; height:12px; background:#0c0e12; border-radius:6px; overflow:hidden; display:inline-block; vertical-align:middle; }
+.bar i { display:block; height:100%; }
+.hp i { background:var(--hp); } .mp i { background:var(--mp); } .xp i { background:var(--exp); }
+
+/* แผนที่ ASCII (แท็บ Map) + แผงด้านข้าง */
+main { display:grid; grid-template-columns: 1fr; gap:12px; margin-top:12px; }
+@media (min-width:760px) { main { grid-template-columns: auto 1fr; } }
+#map { margin:0; background:#0c0e12; border:1px solid var(--line); border-radius:8px; padding:8px; font:18px/1.1 "Courier New", monospace; letter-spacing:3px; overflow:auto; }
+#pad { text-align:center; } #pad button { width:48px; height:44px; }
+#info { color:var(--dim); font-size:13px; }
+#log { height:150px; overflow:auto; background:#0c0e12; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:13px; }
+.row { display:flex; flex-wrap:wrap; }
+
+/* หน้าต่อสู้ (overlay) */
+#battle { position:fixed; inset:0; background:rgba(8,10,14,.96); padding:16px; max-width:640px; margin:0 auto; overflow:auto; }
+#foe, #me { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; margin:8px 0; }
+#blog { height:180px; overflow:auto; background:#0c0e12; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:14px; }
+.crit { color:var(--exp); } .miss { color:var(--dim); }
+
+/* ===== Phase 1–2: แผนที่กว้าง 2 เท่า + หน้าต่างลอย + เนื้อเรื่อง ===== */
+.screen.wide { max-width:1500px; }
+@media (min-width:900px) { main { grid-template-columns: minmax(0,2fr) minmax(300px,1fr); } }
+#map { font-size:16px; letter-spacing:2px; line-height:1.15; }
+#town button { display:block; width:100%; text-align:left; margin:6px 0; padding:12px; }
+#story { background:#10131a; border:1px solid var(--line); border-radius:8px; padding:8px 10px; height:170px; overflow:auto; font-size:13px; }
+#story b { color:var(--exp); } #story .dim { color:var(--dim); }
+#win { position:fixed; inset:0; background:rgba(8,10,14,.85); display:flex; align-items:center; justify-content:center; z-index:5; }
+#winbox { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; width:min(560px,94vw); max-height:88vh; overflow:auto; }
+#winbox table { width:100%; border-collapse:collapse; } #winbox td, #winbox th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; font-size:14px; }
+.cap { width:100%; height:8px; background:#0c0e12; border-radius:4px; overflow:hidden; margin:2px 0 8px; } .cap i { display:block; height:100%; background:var(--mp); }
+.cap.warn i { background:var(--exp); } .cap.full i { background:var(--hp); }
+
+/* ===== เมือง ASCII (คลิกสถานที่) + แผนที่ใหญ่ขึ้น ===== */
+#map { font-size:15px; letter-spacing:2px; }
+.townart { margin:0; background:#0c0e12; border:1px solid var(--line); border-radius:8px; padding:8px; font:15px/1.25 "Courier New", monospace; color:#c9ced9; overflow:auto; }
+.spot { color:var(--exp); cursor:pointer; font-weight:bold; } .spot:hover { background:var(--line); }
+.dim { color:var(--dim); font-size:13px; }
+
+/* ===== v3: แผงไดอารี่/ผู้คน/เควส + กล่องรายละเอียด ===== */
+.panel { background:#10131a; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:13px; max-height:190px; overflow:auto; }
+.panel p { margin:4px 0; color:#c9ced9; font-style:italic; }
+.badge { font-size:11px; padding:1px 6px; border-radius:4px; color:#111; font-weight:bold; } .badge.main { background:var(--exp); } .badge.side { background:#7fc8a9; }
+.q { margin:6px 0; padding-bottom:6px; border-bottom:1px solid var(--line); }
+.tp { border-bottom:1px dotted var(--dim); cursor:help; }
+#tip { position:fixed; display:none; max-width:250px; background:#0c0e12; border:1px solid var(--exp); border-radius:6px; padding:6px 8px; font-size:12px; z-index:9; pointer-events:none; }
+.rumor { color:var(--exp); font-style:italic; margin-top:3px; }
+
+/* ===== v5: สีแผนที่ / เมืองสี / หน้าต่างสถานะ 2 คอลัมน์ ===== */
+#map { color:#b9bec9; } #map .mr { color:#a9afbd; } #map .mg { color:#5f7a58; } #map .mt { color:#4fae5c; } #map .mwt { color:#73c2e8; } #map .mdp { color:#2a56b8; } #map .mk { color:#6b7080; } #map .mh { color:#e0b84a; }
+#map .mm { color:#d070e0; font-weight:bold; } #map .ms { color:#f0883e; } #map .mp { color:#fff; }
+.townart i { font-style:normal; } .townart .rf { color:#c9603f; } .townart .rg { color:#5fa86a; } .townart .rb { color:#5c8fd6; } .townart .wl { color:#9aa3b5; } .townart .dr { color:#8b5a2b; }
+.townart .tw { color:#73c2e8; } .townart .tg { color:#4fae5c; } .townart .ty { color:#e0b84a; font-weight:bold; } .townart .mr { color:#a9afbd; } .townart .dim { color:var(--dim); }
+#winbox .cols { display:grid; grid-template-columns:1fr; gap:14px; } @media (min-width:760px) { #winbox .cols { grid-template-columns:1fr 1fr; } #winbox:has(.cols) { width:min(980px,96vw); } }
+.skl { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:2px 10px; font-size:13px; } .skl label { display:block; margin:1px 0; }
